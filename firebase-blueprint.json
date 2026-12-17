@@ -1,0 +1,585 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product item managed by authorized administrators and displayed on the public catalog when published.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "series": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "categoryId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "brand": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "capacity": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "priceText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "priceConfirmed": {
+          "type": "boolean"
+        },
+        "image": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "secondaryImages": {
+          "type": "array",
+          "description": "Up to 10 secondary product gallery image URLs"
+        },
+        "sourceCatalogImage": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "sourceCatalogLabel": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "shortSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "innerTankSpec": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "outerTankSpec": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "vacuumTubeSpec": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "specifications": {
+          "type": "array",
+          "description": "Up to 30 technical specification label/value objects"
+        },
+        "benefits": {
+          "type": "array",
+          "description": "Up to 20 feature/benefit strings"
+        },
+        "warranty": {
+          "type": "string",
+          "maxLength": 300
+        },
+        "warrantyConfirmed": {
+          "type": "boolean"
+        },
+        "needsConfirmation": {
+          "type": "array",
+          "description": "Up to 10 confirmation note strings"
+        },
+        "capacityPrices": {
+          "type": "array",
+          "description": "Up to 10 tiered capacity price entries"
+        },
+        "availabilityStatus": {
+          "type": "string",
+          "enum": ["In Stock", "Made to Order", "Limited Stock", "Pre-Order", "Out of Stock"],
+          "maxLength": 40
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "featured": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "series",
+        "brand",
+        "capacity",
+        "priceText",
+        "priceConfirmed",
+        "image",
+        "secondaryImages",
+        "sourceCatalogImage",
+        "sourceCatalogLabel",
+        "shortSummary",
+        "description",
+        "innerTankSpec",
+        "outerTankSpec",
+        "vacuumTubeSpec",
+        "specifications",
+        "benefits",
+        "warranty",
+        "warrantyConfirmed",
+        "needsConfirmation",
+        "capacityPrices",
+        "availabilityStatus",
+        "published",
+        "featured",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category taxonomy managed by administrators.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "slug": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "active": {
+          "type": "boolean"
+        },
+        "sortOrder": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "slug",
+        "description",
+        "active",
+        "sortOrder",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WebsitePost": {
+      "title": "WebsitePost",
+      "description": "Promotional post or announcement displayed publicly when published.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 3000
+        },
+        "bannerUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "publishDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "published": {
+          "type": "boolean"
+        },
+        "ctaLabel": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "ctaProductId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "title",
+        "description",
+        "bannerUrl",
+        "publishDate",
+        "published",
+        "ctaLabel",
+        "ctaProductId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CustomerInquiry": {
+      "title": "CustomerInquiry",
+      "description": "Customer quote or contact inquiry submitted through the public site and managed by admins.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "productId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "productName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "capacity": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "branch": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "location": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "source": {
+          "type": "string",
+          "enum": ["contact-form", "quote-modal"],
+          "maxLength": 30
+        },
+        "status": {
+          "type": "string",
+          "enum": ["New", "Contacted", "Follow-up", "Converted", "Closed"],
+          "maxLength": 30
+        },
+        "adminNotes": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "userId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "customerName",
+        "phone",
+        "email",
+        "productId",
+        "productName",
+        "capacity",
+        "branch",
+        "location",
+        "message",
+        "source",
+        "status",
+        "userId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "SiteSettings": {
+      "title": "SiteSettings",
+      "description": "Website configuration, contact information, and showroom branches.",
+      "type": "object",
+      "properties": {
+        "businessName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "nepaliName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "tagline": {
+          "type": "string",
+          "maxLength": 250
+        },
+        "heroHeadline": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "heroSubheadline": {
+          "type": "string",
+          "maxLength": 600
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 120
+        },
+        "websitePrinted": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 25
+        },
+        "whatsappNeedsConfirmation": {
+          "type": "boolean"
+        },
+        "primaryCallNumber": {
+          "type": "string",
+          "minLength": 7,
+          "maxLength": 30
+        },
+        "businessHours": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "businessHoursNeedsConfirmation": {
+          "type": "boolean"
+        },
+        "googleMapsEmbedUrl": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "branches": {
+          "type": "array",
+          "description": "Up to 10 showroom branch objects"
+        },
+        "aboutMission": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "aboutCommitment": {
+          "type": "string",
+          "maxLength": 1200
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "businessName",
+        "nepaliName",
+        "tagline",
+        "heroHeadline",
+        "heroSubheadline",
+        "email",
+        "websitePrinted",
+        "whatsappNumber",
+        "whatsappNeedsConfirmation",
+        "primaryCallNumber",
+        "businessHours",
+        "businessHoursNeedsConfirmation",
+        "googleMapsEmbedUrl",
+        "branches",
+        "aboutMission",
+        "aboutCommitment",
+        "updatedAt"
+      ]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer or administrator profile document with strict PII and role isolation.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "city": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "address": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "role": {
+          "type": "string",
+          "enum": ["customer", "admin"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "phone",
+        "city",
+        "address",
+        "role",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Server-verified administrator registry mapped by UID.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Catalog products. Public reads allowed only for published=true; writes restricted to verified admins."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Product categories. Public reads allowed for active=true; writes restricted to verified admins."
+    },
+    "/posts/{postId}": {
+      "schema": { "$ref": "#/entities/WebsitePost" },
+      "description": "Website promotional posts. Public reads allowed only for published=true; writes restricted to verified admins."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/CustomerInquiry" },
+      "description": "Customer inquiries submitted publicly with status=New. Readable and updatable only by admins (or owner read for own userId)."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/SiteSettings" },
+      "description": "Global site settings (doc ID siteConfig). Public get only for siteConfig; writes restricted to verified admins."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "PII-isolated customer and admin profiles. Readable/editable only by owner or verified admin; role cannot be self-elevated."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Verified administrator allowlist document. Only manageable by verified bootstrapped admin anishbas559@gmail.com."
+    }
+  }
+}
